@@ -972,7 +972,11 @@
       script.remove();
       resolve(payload && payload.ok ? remote.submissions : null);
     }
-    var timeout = setTimeout(function () { finish(null); }, 4000);
+    var timeout = setTimeout(function () {
+      finish(null);
+      window[callback] = function () { delete window[callback]; };
+      setTimeout(function () { delete window[callback]; }, 30000);
+    }, 12000);
     window[callback] = function (payload) {
       if (payload && payload.ok) {
         remote = payload;

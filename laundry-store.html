@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="このランドリーの周辺のまちにまつわる記憶をもとにつくった戯曲や朗読を、洗濯や乾燥を待ちながら楽しめます。">
+  <meta name="description" content="KYOTO LAUNDRY CAFEのまわりを舞台にした戯曲と、「待つこと」の記憶や想像を投稿できます。">
   <title>店舗｜ランドリーシアター</title>
   <link rel="stylesheet" href="laundry.css?v=20261107-15">
   <link rel="stylesheet" href="laundry-poster.css?v=20261107-21">
@@ -21,7 +21,7 @@
     <section class="store-workspace-head">
       <div class="section-inner section-inner-wide">
         <nav id="modeNav" class="mode-nav folder-tabs" aria-label="店舗ページの機能">
-          <button class="mode-button is-active" type="button" data-mode="works" aria-pressed="true" data-ja="読む・聴く" data-en="Read / Listen">読む・聴く</button>
+          <button class="mode-button is-active" type="button" data-mode="works" aria-pressed="true" data-ja="戯曲を読む" data-en="Read plays">戯曲を読む</button>
           <button class="mode-button" type="button" data-mode="submit" aria-pressed="false" data-ja="投稿する" data-en="Contribute">投稿する</button>
           <button class="mode-button" type="button" data-mode="mine" aria-pressed="false" data-ja="あなたの投稿・コメント" data-en="Your contributions">あなたの投稿・コメント</button>
         </nav>
@@ -40,17 +40,19 @@
     <section id="submit" class="section mode-panel submit-section" data-panel="submit" hidden>
       <div class="section-inner section-inner-wide">
         <button id="showDiscountReceipt" class="discount-reopen button" type="button" hidden data-discount-trigger data-ja="ドリンク50円引き画面を表示" data-en="Show ¥50 drink discount">ドリンク50円引き画面を表示</button>
+        <h2 data-ja="「待つこと」の記憶や想像を書く" data-en="Write a memory or an imagined scene about waiting">「待つこと」の記憶や想像を書く</h2>
+        <p data-ja="サイトに投稿したら、投稿後の割引画面を注文時に店員に見せてください（投稿から3日間有効）。" data-en="Show the discount screen to staff when ordering within 3 days of posting and receive ¥50 off a drink.">サイトに投稿したら、投稿後の割引画面を注文時に店員に見せてください（投稿から3日間有効）。</p>
         <form id="submissionForm" class="submission-form"><input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="submission-layout">
             <div>
               <div class="map-card map-card-flat"><div class="map-label-row"><span data-ja="場所を選ぶ" data-en="Choose a location">場所を選ぶ</span><div class="map-label-actions"><button id="currentLocationButton" class="current-location-button" type="button" data-ja="現在位置" data-en="Current location">現在位置</button><small data-ja="2本指で地図を移動・拡大縮小" data-en="Use two fingers to move and zoom">2本指で地図を移動・拡大縮小</small></div></div><div id="submissionMap" class="map-canvas submission-map" role="group" aria-label="地図上で投稿する場所を選ぶ"></div></div>
               <p id="currentLocationStatus" class="current-location-status" role="alert" aria-live="assertive" hidden></p>
               <p id="selectedLocation" class="visually-hidden" aria-live="polite"></p>
-              <label class="unknown-row"><input id="locationUnknown" type="checkbox" name="locationUnknown"><span data-ja="地図では場所がわからない" data-en="I cannot identify the location on the map">地図では場所がわからない</span></label>
+              <label class="unknown-row"><input id="locationUnknown" type="checkbox" name="locationUnknown" checked><span data-ja="場所を指定しない" data-en="Do not specify a location">場所を指定しない</span></label>
             </div>
             <div class="form-fields">
               <label><span data-ja="場所の名前" data-en="Location name">場所の名前</span><input name="placeLabel" type="text" maxlength="120" placeholder="例：角の自動販売機の前" data-placeholder-ja="例：角の自動販売機の前" data-placeholder-en="e.g. In front of the vending machine on the corner"></label>
-              <label><span data-ja="テキスト" data-en="Text">テキスト</span><textarea name="body" required maxlength="1200" rows="8" placeholder="そこで見たこと、聞こえた音、思い出したことなど" data-placeholder-ja="そこで見たこと、聞こえた音、思い出したことなど" data-placeholder-en="What you saw, heard, remembered, or felt there"></textarea></label>
+              <label><span data-ja="テキスト" data-en="Text">テキスト</span><textarea name="body" required maxlength="1200" rows="8" placeholder="どこで、何を待っていましたか？ 待つことについて、何を想像しますか？" data-placeholder-ja="どこで、何を待っていましたか？ 待つことについて、何を想像しますか？" data-placeholder-en="Where were you waiting, and what for? What do you imagine when you think of waiting?"></textarea></label>
               <label class="photo-field"><span data-ja="写真（任意）" data-en="Photos (optional)">写真（任意）</span><span class="button photo-add-button" data-ja="写真を追加" data-en="Add photos">写真を追加</span><input class="photo-input" name="photo" type="file" accept="image/*" multiple></label>
               <div id="submissionPhotoPreview" class="photo-preview" aria-live="polite" hidden></div>
               <label class="consent-row"><input name="consent" type="checkbox" required><span data-ja="投稿内容は、作品制作や本サイトへの掲載素材になる可能性があります。同意しますか？" data-en="I agree that my contribution may be used in creating works or as material published on this website.">投稿内容は、作品制作や本サイトへの掲載素材になる可能性があります。同意しますか？</span></label>
@@ -77,23 +79,19 @@
     <div class="store-help-content">
       <h2 id="storeHelpTitle">ランドリーシアターについて<small lang="en">About Laundry Theater</small></h2>
       <div id="storeStart"><p class="store-start-date">11/7（土）〜</p><p class="translation" lang="en">From Nov 7 (Sat), 2026</p></div>
-      <section class="store-help-section"><h3>シアターについて<small lang="en">About the Theater</small></h3><p>京都市内のいくつかのコインランドリーで、その周辺のまちにまつわる記憶をもとにつくった戯曲や朗読を、洗濯や乾燥を待ちながら楽しめます。</p><p>まだ知らない誰かの経験を通して、いつものまちを違う視点から想像してみませんか。</p><p class="translation" lang="en">At laundries across Kyoto, read short plays and listen to audio readings based on memories of the surrounding area while you wait. Imagine familiar places through someone else’s experience.</p></section>
-      <section class="store-help-section store-help-actions">
-        <h3>作品を読む・聴く／投稿する<small lang="en">Read, listen and contribute</small></h3>
-        <ol class="poster-steps theater-steps store-help-steps">
-          <li><div><img src="assets/laundry/theater-1.svg" alt="" width="46" height="46" loading="lazy"><p>店内のスタンドやカードのQRから、その店舗の作品サイトを開く。</p><p class="translation" lang="en">Scan the QR code on a stand or card to open this laundry’s site.</p></div></li>
-          <li><div><img src="assets/laundry/theater-2.svg" alt="" width="46" height="46" loading="lazy"><p>地図や一覧から気になる場所を選び、戯曲を読み、朗読を聴く。</p><p class="translation" lang="en">Choose from the map or list to read a play or listen.</p></div></li>
-          <li><div><img src="assets/laundry/theater-3.svg" alt="" width="46" height="46" loading="lazy"><p>まちの写真・印象・記憶や、作品へのコメントを投稿する。</p><p class="translation" lang="en">Post local photos, impressions, memories or comments on the works.</p></div></li>
-        </ol>
-        <div class="store-audio-note"><p>音声はイヤホン、または周囲の方の迷惑にならない音量でお楽しみください。</p><p class="translation" lang="en">Please use headphones or keep the volume low enough not to disturb others.</p></div>
+      <section class="store-help-section"><h3>店内の二冊<small lang="en">Two booklets in the café</small></h3>
+        <p>『待っていたときのこと』に記憶や想像を書き、『このあたりの戯曲』を地図と写真で読めます。作品へのコメントも書けます。</p>
+        <p class="translation" lang="en">Write about waiting in one booklet, and read and comment on plays set nearby in the other.</p>
       </section>
-      <section class="store-help-section"><h3>戯曲をつくるワークショップ<small lang="en">Playwriting workshop</small></h3><p>シアターに投稿された情報を手がかりに、短い戯曲を一緒につくり、朗読します。完成した作品は、このサイトで表示されます。</p><p>11/21（土）・12/6（日） 各日13:00–17:00／KYOTO LAUNDRY CAFE。1日でも両日でも参加できます。</p><p class="translation" lang="en">Create and read a short play using information posted to the Theater. Completed works are displayed on this site. Nov 21 and Dec 6, 1–5 pm, at KYOTO LAUNDRY CAFE. Join either or both days.</p></section>
-      <section class="store-help-section"><h3>ここでいう「戯曲」<small lang="en">What we mean by “play”</small></h3><p>戯曲は、演劇の上演のために書かれた脚本です。本企画では、短いエッセイや詩的な表現も含め、戯曲として扱います。</p><p class="translation" lang="en">Plays are scripts written for theatrical performance. In this project, short essays and poetic expression are also treated as plays.</p></section>
+      <section class="store-help-section"><h3>まち歩きと戯曲づくり<small lang="en">Walk and write a play</small></h3>
+        <p>12月6日（日）13:00〜16:00／KYOTO LAUNDRY CAFE。<a href="laundry.html#workshop">進行と申込の案内</a></p>
+        <p class="translation" lang="en">December 6, 1–4 pm, at KYOTO LAUNDRY CAFE.</p>
+      </section>
       <div id="storeDrinkOffer" class="drink-offer" hidden><p>KYOTO LAUNDRY CAFEへの投稿では、投稿後に表示される画面を店員に見せると、3日以内はドリンクが50円引きになります。</p><p class="translation" lang="en">For contributions to KYOTO LAUNDRY CAFE, show the screen displayed after posting to staff to receive ¥50 off a drink within 3 days.</p></div>
       <p class="store-map-source"><a href="https://maps.gsi.go.jp/development/vt.html" target="_blank" rel="noopener"><span data-help-ja>地図：国土地理院「地理院地図Vector提供実験」を加工して作成</span><span data-help-en>Map: adapted from GSI Maps Vector experimental data.</span> <span aria-hidden="true">↗</span></a></p>
       <nav class="store-help-links" aria-label="関連リンク">
-        <a href="laundry.html#stores"><span>開催店舗一覧</span><small lang="en">Theater locations</small></a>
-        <a href="laundry.html#workshop"><span>戯曲をつくるワークショップ</span><small lang="en">Playwriting workshop</small></a>
+        <a href="laundry.html#stores"><span>会場・アクセス</span><small lang="en">Theater locations</small></a>
+        <a href="laundry.html#workshop"><span>まち歩きと戯曲づくり</span><small lang="en">Playwriting workshop</small></a>
         <a href="index.html"><span>企画・運営　プラントショップ</span><small lang="en">Organized by Plantshop</small></a>
       </nav>
     </div>
@@ -117,7 +115,7 @@
   <dialog id="commentDialog" class="form-dialog" aria-labelledby="commentDialogTitle">
     <button id="commentDialogClose" class="dialog-close" type="button" data-close-dialog="commentDialog" aria-label="コメント画面を閉じる">×</button>
     <form id="commentForm" class="dialog-form">
-      <p id="commentDialogKicker" class="dialog-index">作品への投稿</p><h2 id="commentDialogTitle">コメントする</h2><p id="commentWorkTitle" class="dialog-context"></p>
+      <p id="commentDialogKicker" class="dialog-index">作品への投稿</p><h2 id="commentDialogTitle">コメントする</h2><p id="commentWorkTitle" class="dialog-context"></p><p data-ja="作品へのコメントもドリンク50円引きの対象です。" data-en="Comments on plays also qualify for ¥50 off a drink.">作品へのコメントもドリンク50円引きの対象です。</p>
       <label><span id="commentBodyLabel">テキスト</span><textarea name="body" required maxlength="1200" rows="7" placeholder="作品へのコメント、この場所へのコメント、感じたこと、記憶など" data-placeholder-ja="作品へのコメント、この場所へのコメント、感じたこと、記憶など" data-placeholder-en="Comments on the work or this place, what you felt, memories, and more"></textarea></label>
       <div class="photo-field"><span id="commentPhotoLabel">写真（任意）</span><label id="commentPhotoButton" class="button photo-add-button" for="commentPhotoInput">写真を追加</label><input id="commentPhotoInput" class="photo-input" name="photo" type="file" accept="image/*" multiple></div>
       <div id="commentPhotoPreview" class="photo-preview" aria-live="polite" hidden></div>
@@ -133,7 +131,7 @@
       <div id="editLocationFields" class="edit-location-fields">
         <div class="map-card map-card-flat"><div class="map-label-row"><span data-ja="場所を変更する" data-en="Change location">場所を変更する</span><small data-ja="2本指で地図を移動・拡大縮小" data-en="Use two fingers to move and zoom">2本指で地図を移動・拡大縮小</small></div><div id="editSubmissionMap" class="map-canvas submission-map" role="group" aria-label="地図上で投稿場所を変更する"></div></div>
         <p id="editSelectedLocation" class="selected-location"></p>
-        <label class="unknown-row"><input id="editLocationUnknown" type="checkbox" name="locationUnknown"><span data-ja="地図では場所がわからない" data-en="I cannot identify the location on the map">地図では場所がわからない</span></label>
+        <label class="unknown-row"><input id="editLocationUnknown" type="checkbox" name="locationUnknown"><span data-ja="場所を指定しない" data-en="Do not specify a location">場所を指定しない</span></label>
       </div>
       <label id="editPlaceField"><span data-ja="場所の名前" data-en="Location name">場所の名前</span><input name="placeLabel" type="text" maxlength="120"></label>
       <label><span data-ja="テキスト" data-en="Text">テキスト</span><textarea name="body" required maxlength="1200" rows="7"></textarea></label>
@@ -149,6 +147,6 @@
   <script src="data/laundry-waiting-room.js?v=20261107-14"></script>
   <script src="data/laundry-area-maps.js?v=20261107-8"></script>
   <script src="laundry-area-maps.js?v=20261107-11"></script>
-  <script src="laundry-store.js?v=20261107-31"></script>
+  <script src="laundry-store.js?v=20261201-1"></script>
 </body>
 </html>

@@ -5,9 +5,18 @@
   var params = new URL(window.location.href).searchParams;
   var requestedStoreId = params.get("store");
   var store = data.stores.find(function (item) { return item.id === requestedStoreId; });
-  if (!store) {
+  if (!store || store.id !== "kyoto-laundry-cafe") {
     window.location.replace("laundry.html#stores");
     return;
+  }
+  var workThree = store.works.find(function (work) { return String(work.locationId) === "5"; });
+  if (workThree) {
+    workThree.script = workThree.script.map(function (line) {
+      return line.replace(/^(?:大朏|青木|浅田|木畑)(?=御手洗[1-4]「)/, "");
+    });
+    workThree.scriptEn = workThree.scriptEn.map(function (line) {
+      return line.replace(/^(?:Otsuki|Aoki|Asada|Kibata)\s*[/]\s*(?=Mitarai [1-4]:)/i, "");
+    });
   }
   var visitorId = localStorage.getItem("plantshop_laundry_theater_visitor_id");
   if (!visitorId) {
@@ -175,12 +184,12 @@
       submittedAt: submittedAt,
       expiresAt: submittedAt + discountDuration
     }));
-    renderDiscountReceipt();
+    if (renderDiscountReceipt() && !discountReceipt.open) discountReceipt.showModal();
     if (!discountReceipt.open) discountReceipt.showModal();
   }
 
   function mapScenery() {
-    if (store.mapReady === false) return '<span class="map-empty">' + (isEnglish() ? 'Location not identified on the map' : '地図では場所がわからない') + '</span>';
+    if (store.mapReady === false) return '<span class="map-empty">' + (isEnglish() ? 'Location not identified on the map' : '場所を指定しない') + '</span>';
     if (store.mapImage) return '<img class="map-base-image" src="' + escapeHtml(store.mapImage) + '" alt="' + escapeHtml(isEnglish() ? "Map within 500 m of " + store.name : store.mapAlt || "店舗周辺地図") + '" draggable="false">';
     return '<span class="map-road map-road-a"></span><span class="map-road map-road-b"></span><span class="map-road map-road-c"></span><span class="map-block map-block-a"></span><span class="map-block map-block-b"></span><span class="map-block map-block-c"></span><span class="map-shop"><i></i>' + escapeHtml(store.name) + '</span>';
   }
@@ -269,61 +278,6 @@
     bindWorkNavigation();
   }
 
-  function formatAudioTime(seconds) {
-    if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
-    var minutes = Math.floor(seconds / 60);
-    var remainder = Math.floor(seconds % 60);
-    return minutes + ":" + String(remainder).padStart(2, "0");
-  }
-
-  function bindAudioPlayer() {
-    var player = dialogContent.querySelector("[data-audio-player]");
-    if (!player) return;
-    var audio = player.querySelector("audio");
-    var button = player.querySelector("[data-audio-toggle]");
-    var seek = player.querySelector("[data-audio-seek]");
-    var current = player.querySelector("[data-audio-current]");
-    var duration = player.querySelector("[data-audio-duration]");
-
-    function updateProgress() {
-      var total = Number.isFinite(audio.duration) ? audio.duration : 0;
-      var progress = total > 0 ? audio.currentTime / total : 0;
-      seek.value = String(Math.round(progress * 1000));
-      seek.style.setProperty("--audio-progress", (progress * 100) + "%");
-      current.textContent = formatAudioTime(audio.currentTime);
-      duration.textContent = formatAudioTime(total);
-    }
-
-    function updatePlaybackState() {
-      var playing = !audio.paused && !audio.ended;
-      var english = dialogLanguage === "en";
-      player.classList.toggle("is-playing", playing);
-      button.setAttribute("aria-label", english ? (playing ? "Pause Japanese audio reading" : "Play Japanese audio reading") : (playing ? "朗読を一時停止" : "朗読を再生"));
-      button.setAttribute("aria-pressed", String(playing));
-    }
-
-    button.addEventListener("click", function () {
-      if (audio.paused || audio.ended) {
-        audio.play().catch(function () { updatePlaybackState(); });
-      } else {
-        audio.pause();
-      }
-    });
-    seek.addEventListener("input", function () {
-      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
-      audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
-      updateProgress();
-    });
-    ["loadedmetadata", "durationchange", "timeupdate"].forEach(function (eventName) {
-      audio.addEventListener(eventName, updateProgress);
-    });
-    ["play", "pause", "ended"].forEach(function (eventName) {
-      audio.addEventListener(eventName, updatePlaybackState);
-    });
-    updateProgress();
-    updatePlaybackState();
-  }
-
   function renderDialog() {
     if (!activeWork) return;
     var entry = activeDialogEntry();
@@ -343,14 +297,12 @@
     var areaMapClass = 'detailed-map' + (areaMapImage ? ' has-image' : '');
     var photoPanel = '<details class="photo-disclosure"><summary><span>' + (english ? 'View photos' : '写真を見る') + '</span><small>' + images.length + (english ? (images.length === 1 ? ' photo' : ' photos') : '枚') + '</small></summary><div class="photo-panel"><div id="workGallery" class="work-gallery">' + gallery + '</div><div class="gallery-toolbar"><span id="galleryCounter" class="gallery-counter">1 / ' + images.length + '</span><div><button id="galleryPrev" type="button" aria-label="' + (english ? 'Previous photo' : '前の写真') + '">←</button><button id="galleryNext" type="button" aria-label="' + (english ? 'Next photo' : '次の写真') + '">→</button></div></div></div></details>';
     var mapPanel = '<div class="area-map-panel"><div class="' + areaMapClass + '" role="group" aria-label="' + escapeHtml(english ? "Area map around " + title : title + "の場所周辺図") + '">' + areaMap + '</div></div>';
-    var audioPlayer = activeWork.audioUrl ? '<section class="work-audio-player" data-audio-player aria-label="' + (english ? 'Japanese audio reading' : '朗読音声') + '"><button class="work-audio-toggle" type="button" data-audio-toggle aria-label="' + (english ? 'Play Japanese audio reading' : '朗読を再生') + '" aria-pressed="false"><span class="work-audio-icon" aria-hidden="true"></span></button><div class="work-audio-body"><p class="work-audio-label">' + (english ? 'Listen (Japanese audio)' : '朗読を聴く') + '</p><input class="work-audio-seek" data-audio-seek type="range" min="0" max="1000" value="0" step="1" aria-label="' + (english ? 'Playback position' : '再生位置') + '"><div class="work-audio-time" aria-live="off"><span data-audio-current>0:00</span><span data-audio-duration>0:00</span></div></div><audio src="' + escapeHtml(activeWork.audioUrl) + '" preload="metadata" aria-label="' + escapeHtml(english ? title + ' Japanese audio reading' : activeWork.title + 'の朗読') + '"></audio></section>' : '';
     var credit = activeWork.credit;
-    var creditHtml = credit && credit.names && credit.names.length ? '<div class="work-credit"><span class="work-credit-role">' + (english ? 'Written and read by' : '作・朗読') + '</span><details><summary>' + escapeHtml(english ? credit.labelEn : credit.label) + '</summary><ul>' + credit.names.map(function (name) { return '<li>' + escapeHtml(name) + '</li>'; }).join('') + '</ul></details></div>' : '';
-    dialogContent.innerHTML = dialogHeadingHtml(entry, title) + mapPanel + photoPanel + audioPlayer + '<div class="script" lang="' + (english ? 'en' : 'ja') + '">' + scriptText.map(function (paragraph) { return '<p>' + escapeHtml(paragraph) + '</p>'; }).join("") + '</div><section class="reactions">' + creditHtml + '<button id="openCommentForm" class="comment-button" type="button">✎ <strong>' + (english ? 'Comment' : 'コメントする') + '</strong></button></section>' + dialogNavigationHtml(entry);
+    var creditHtml = credit && credit.names && credit.names.length ? '<div class="work-credit"><span class="work-credit-role">' + (english ? 'Written by' : '作') + '</span><details><summary>' + escapeHtml(english ? credit.labelEn : credit.label) + '</summary><ul>' + credit.names.map(function (name) { return '<li>' + escapeHtml(name) + '</li>'; }).join('') + '</ul></details></div>' : '';
+    dialogContent.innerHTML = dialogHeadingHtml(entry, title) + mapPanel + photoPanel + '<div class="script" lang="' + (english ? 'en' : 'ja') + '">' + scriptText.map(function (paragraph) { return '<p>' + escapeHtml(paragraph) + '</p>'; }).join("") + '</div><section class="reactions">' + creditHtml + '<button id="openCommentForm" class="comment-button" type="button">✎ <strong>' + (english ? 'Comment' : 'コメントする') + '</strong></button></section>' + dialogNavigationHtml(entry);
     document.getElementById("dialogClose").setAttribute("aria-label", english ? "Close work" : "作品を閉じる");
     bindCommentButton();
     bindWorkNavigation();
-    bindAudioPlayer();
     document.getElementById("galleryPrev").addEventListener("click", function () { moveGallery(-1); });
     document.getElementById("galleryNext").addEventListener("click", function () { moveGallery(1); });
     document.getElementById("workGallery").addEventListener("scroll", updateGalleryCounter);
@@ -670,6 +622,15 @@
   var clearCommentPhotoPreview = bindPhotoPreview(document.getElementById("commentForm").elements.photo, document.getElementById("commentPhotoPreview"), "コメントに添える写真のプレビュー");
   var clearEditPhotoPreview = bindPhotoPreview(editForm.elements.photo, document.getElementById("editPhotoPreview"), "変更後の写真のプレビュー");
 
+  async function confirmSubmission(id) {
+    for (var attempt = 0; attempt < 3; attempt++) {
+      if (attempt) await new Promise(function (resolve) { setTimeout(resolve, 600); });
+      var records = await loadRemote();
+      if (records && records.some(function (item) { return (item.id || item.submissionId) === id; })) return;
+    }
+    throw new Error(isEnglish() ? "Could not confirm saving. Check Your contributions before trying again." : "保存を確認できませんでした。送り直す前に「あなたの投稿・コメント」を確認してください。");
+  }
+
   function submitRecord(options) {
     return filePayloads(options.files).then(function (photos) {
       var firstPhoto = photos[0] || { photoData: "", photoName: "", photoType: "" };
@@ -692,6 +653,8 @@
         website: options.website || ""
       }, options.keepPhotoIds && options.keepPhotoIds.length ? { keepPhotoIds: JSON.stringify(options.keepPhotoIds), keepPhotoId: options.keepPhotoIds[0] } : {});
       return post(values).then(function () {
+        return options.action ? null : confirmSubmission(options.id);
+      }).then(function () {
         var now = new Date().toISOString();
         var existing = options.existing || {};
         var record = Object.assign({}, existing, {
@@ -1001,20 +964,25 @@
   function loadRemote() {
     if (!api) return Promise.resolve(false);
     return new Promise(function (resolve) {
-    var callback = "laundryCallback_" + Date.now();
+    var callback = "laundryCallback_" + makeId().replace(/-/g, "_");
     var script = document.createElement("script");
+    function finish(payload) {
+      clearTimeout(timeout);
+      delete window[callback];
+      script.remove();
+      resolve(payload && payload.ok ? remote.submissions : null);
+    }
+    var timeout = setTimeout(function () { finish(null); }, 4000);
     window[callback] = function (payload) {
       if (payload && payload.ok) {
         remote = payload;
         remote.submissions = remote.submissions || remote.mine || [];
         renderMySubmissions();
       }
-      delete window[callback];
-      script.remove();
-      resolve(Boolean(payload && payload.ok));
+      finish(payload);
     };
     script.src = api + "?action=snapshot&visitorId=" + encodeURIComponent(visitorId) + "&storeId=" + encodeURIComponent(store.id) + "&callback=" + callback;
-    script.onerror = function () { delete window[callback]; script.remove(); resolve(false); };
+    script.onerror = function () { finish(null); };
     document.head.appendChild(script);
     });
   }
@@ -1039,16 +1007,14 @@
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    var submitButton = form.querySelector("button[type=submit]");
+    if (submitButton.disabled || !form.reportValidity()) return;
     var values = new FormData(form);
-    if (!unknown.checked && !selectedPoint) {
-      formStatus.textContent = isEnglish() ? "Choose a location on the map or select “I cannot identify the location on the map.”" : "地図上の場所を選ぶか、「地図では場所がわからない」を選んでください。";
-      return;
-    }
     formStatus.textContent = isEnglish() ? "Submitting…" : "投稿しています…";
+    submitButton.disabled = true;
     submitRecord({
       id: makeId(), type: "place", placeLabel: values.get("placeLabel"), body: values.get("body"),
-      locationUnknown: unknown.checked, latitude: selectedPoint ? selectedPoint.latitude : "", longitude: selectedPoint ? selectedPoint.longitude : "",
+      locationUnknown: unknown.checked || !selectedPoint, latitude: !unknown.checked && selectedPoint ? selectedPoint.latitude : "", longitude: !unknown.checked && selectedPoint ? selectedPoint.longitude : "",
       files: values.getAll("photo"), website: values.get("website")
     }).then(function () {
       form.reset();
@@ -1058,12 +1024,14 @@
       formStatus.textContent = isEnglish() ? "Your contribution was submitted." : "投稿を受け付けました。";
       createDiscountReceipt();
       setTimeout(loadRemote, 700);
-    }).catch(function (error) { formStatus.textContent = isEnglish() ? "Unable to submit. Please try again." : error.message; });
+    }).catch(function (error) { formStatus.textContent = error.message; }).finally(function () { submitButton.disabled = false; });
   });
 
   document.getElementById("commentForm").addEventListener("submit", function (event) {
     event.preventDefault();
-    if (!event.currentTarget.reportValidity() || !activeWork) return;
+    var button = document.getElementById("commentSubmitButton");
+    if (button.disabled || !event.currentTarget.reportValidity() || !activeWork) return;
+    button.disabled = true;
     var values = new FormData(event.currentTarget);
     var status = document.getElementById("commentStatus");
     var english = dialogLanguage === "en";
@@ -1073,8 +1041,9 @@
       clearCommentPhotoPreview();
       status.textContent = english ? "Your comment was submitted." : "投稿を受け付けました。";
       setTimeout(loadRemote, 700);
-      setTimeout(function () { commentDialog.close(); }, 650);
-    }).catch(function (error) { status.textContent = english ? "Unable to submit your comment. Please try again." : error.message; });
+      commentDialog.close();
+      createDiscountReceipt();
+    }).catch(function (error) { status.textContent = error.message; }).finally(function () { button.disabled = false; });
   });
 
   editForm.addEventListener("submit", function (event) {
@@ -1083,7 +1052,7 @@
     var values = new FormData(event.currentTarget);
     var status = document.getElementById("editStatus");
     if (activeSubmission.type !== "comment" && !editUnknown.checked && !editPoint) {
-      status.textContent = isEnglish() ? "Choose a location on the map or select “I cannot identify the location on the map.”" : "地図上の場所を選ぶか、「地図では場所がわからない」を選んでください。";
+      status.textContent = isEnglish() ? "Choose a location on the map or select “Do not specify a location.”" : "地図上の場所を選ぶか、「場所を指定しない」を選んでください。";
       return;
     }
     status.textContent = isEnglish() ? "Saving changes…" : "修正を保存しています…";
@@ -1150,11 +1119,7 @@
   [dialog, commentDialog, editDialog, helpDialog, discountReceipt].forEach(function (item) {
     item.addEventListener("click", function (event) { if (event.target === item) item.close(); });
   });
-  dialog.addEventListener("close", function () {
-    var recording = dialogContent.querySelector("audio");
-    if (recording) recording.pause();
-  });
-  editDialog.addEventListener("close", clearEditPhotoPreview);
+editDialog.addEventListener("close", clearEditPhotoPreview);
   commentDialog.addEventListener("close", clearCommentPhotoPreview);
   document.title = store.name + "｜ランドリーシアター";
   [submitMap, editMap].forEach(function (node) { node.classList.toggle("has-map-image", Boolean(store.mapImage)); });
@@ -1184,6 +1149,7 @@
     discountReceipt.close();
   });
   applyPageLanguage();
+  if (window.location.hash === "#submit" || window.location.hash === "#memory") setMode("submit");
   loadRemote();
   setInterval(function () { if (!document.hidden) loadRemote(); }, 10000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) loadRemote(); });

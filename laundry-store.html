@@ -44,20 +44,20 @@
         <p data-ja="サイトに投稿したら、投稿後の割引画面を注文時に店員に見せてください（投稿から3日間有効）。" data-en="Show the discount screen to staff when ordering within 3 days of posting and receive ¥50 off a drink.">サイトに投稿したら、投稿後の割引画面を注文時に店員に見せてください（投稿から3日間有効）。</p>
         <form id="submissionForm" class="submission-form"><input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="submission-layout">
-            <div>
-              <div class="map-card map-card-flat"><div class="map-label-row"><span data-ja="場所を選ぶ" data-en="Choose a location">場所を選ぶ</span><div class="map-label-actions"><button id="currentLocationButton" class="current-location-button" type="button" data-ja="現在位置" data-en="Current location">現在位置</button><small data-ja="2本指で地図を移動・拡大縮小" data-en="Use two fingers to move and zoom">2本指で地図を移動・拡大縮小</small></div></div><div id="submissionMap" class="map-canvas submission-map" role="group" aria-label="地図上で投稿する場所を選ぶ"></div></div>
-              <p id="currentLocationStatus" class="current-location-status" role="alert" aria-live="assertive" hidden></p>
-              <p id="selectedLocation" class="visually-hidden" aria-live="polite"></p>
-              <label class="unknown-row"><input id="locationUnknown" type="checkbox" name="locationUnknown" checked><span data-ja="場所を指定しない" data-en="Do not specify a location">場所を指定しない</span></label>
-            </div>
             <div class="form-fields">
-              <label><span data-ja="場所の名前" data-en="Location name">場所の名前</span><input name="placeLabel" type="text" maxlength="120" placeholder="例：角の自動販売機の前" data-placeholder-ja="例：角の自動販売機の前" data-placeholder-en="e.g. In front of the vending machine on the corner"></label>
-              <label><span data-ja="テキスト" data-en="Text">テキスト</span><textarea name="body" required maxlength="1200" rows="8" placeholder="どこで、何を待っていましたか？ 待つことについて、何を想像しますか？" data-placeholder-ja="どこで、何を待っていましたか？ 待つことについて、何を想像しますか？" data-placeholder-en="Where were you waiting, and what for? What do you imagine when you think of waiting?"></textarea></label>
+              <label><span data-ja="待つことの記憶・想像" data-en="Memory or imagined scene about waiting">待つことの記憶・想像</span><textarea name="body" required maxlength="1200" rows="8" placeholder="どこで、何を待っていましたか？ 待つことについて、何を想像しますか？" data-placeholder-ja="どこで、何を待っていましたか？ 待つことについて、何を想像しますか？" data-placeholder-en="Where were you waiting, and what for? What do you imagine when you think of waiting?"></textarea></label>
+              <label><span data-ja="場所の名前（任意）" data-en="Location name (optional)">場所の名前（任意）</span><input name="placeLabel" type="text" maxlength="120" placeholder="例：角の自動販売機の前" data-placeholder-ja="例：角の自動販売機の前" data-placeholder-en="e.g. In front of the vending machine on the corner"></label>
               <label class="photo-field"><span data-ja="写真（任意）" data-en="Photos (optional)">写真（任意）</span><span class="button photo-add-button" data-ja="写真を追加" data-en="Add photos">写真を追加</span><input class="photo-input" name="photo" type="file" accept="image/*" multiple></label>
               <div id="submissionPhotoPreview" class="photo-preview" aria-live="polite" hidden></div>
               <label class="consent-row"><input name="consent" type="checkbox" required><span data-ja="投稿内容は、作品制作や本サイトへの掲載素材になる可能性があります。同意しますか？" data-en="I agree that my contribution may be used in creating works or as material published on this website.">投稿内容は、作品制作や本サイトへの掲載素材になる可能性があります。同意しますか？</span></label>
               <button class="button button-primary" type="submit" data-ja="投稿する" data-en="Submit">投稿する</button>
               <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+            </div>
+            <div>
+              <div class="map-card map-card-flat"><div class="map-label-row"><span data-ja="地図で場所を選ぶ（任意）" data-en="Choose a location on the map (optional)">地図で場所を選ぶ（任意）</span><div class="map-label-actions"><button id="currentLocationButton" class="current-location-button" type="button" data-ja="現在位置" data-en="Current location">現在位置</button><small data-ja="2本指で地図を移動・拡大縮小" data-en="Use two fingers to move and zoom">2本指で地図を移動・拡大縮小</small></div></div><div id="submissionMap" class="map-canvas submission-map" role="group" aria-label="地図上で投稿する場所を選ぶ"></div></div>
+              <p id="currentLocationStatus" class="current-location-status" role="alert" aria-live="assertive" hidden></p>
+              <p id="selectedLocation" class="visually-hidden" aria-live="polite"></p>
+              <label class="unknown-row"><input id="locationUnknown" type="checkbox" name="locationUnknown" checked><span data-ja="地図にピンを置かない" data-en="Do not place a pin on the map">地図にピンを置かない</span></label>
             </div>
           </div>
         </form>
@@ -131,9 +131,9 @@
       <div id="editLocationFields" class="edit-location-fields">
         <div class="map-card map-card-flat"><div class="map-label-row"><span data-ja="場所を変更する" data-en="Change location">場所を変更する</span><small data-ja="2本指で地図を移動・拡大縮小" data-en="Use two fingers to move and zoom">2本指で地図を移動・拡大縮小</small></div><div id="editSubmissionMap" class="map-canvas submission-map" role="group" aria-label="地図上で投稿場所を変更する"></div></div>
         <p id="editSelectedLocation" class="selected-location"></p>
-        <label class="unknown-row"><input id="editLocationUnknown" type="checkbox" name="locationUnknown"><span data-ja="場所を指定しない" data-en="Do not specify a location">場所を指定しない</span></label>
+        <label class="unknown-row"><input id="editLocationUnknown" type="checkbox" name="locationUnknown"><span data-ja="地図にピンを置かない" data-en="Do not place a pin on the map">地図にピンを置かない</span></label>
       </div>
-      <label id="editPlaceField"><span data-ja="場所の名前" data-en="Location name">場所の名前</span><input name="placeLabel" type="text" maxlength="120"></label>
+      <label id="editPlaceField"><span data-ja="場所の名前（任意）" data-en="Location name (optional)">場所の名前（任意）</span><input name="placeLabel" type="text" maxlength="120"></label>
       <label><span data-ja="テキスト" data-en="Text">テキスト</span><textarea name="body" required maxlength="1200" rows="7"></textarea></label>
       <div id="currentPhoto" class="current-photo"></div>
       <label class="photo-field"><span data-ja="写真を変更（任意）" data-en="Replace photos (optional)">写真を変更（任意）</span><span class="button photo-add-button" data-ja="写真を変更" data-en="Choose replacement photos">写真を変更</span><input class="photo-input" name="photo" type="file" accept="image/*" multiple><small data-ja="最大5枚。選択すると現在の写真をまとめて置き換えます。" data-en="Up to 5 photos. New selections replace all current photos.">最大5枚。選択すると現在の写真をまとめて置き換えます。</small></label>
@@ -147,6 +147,6 @@
   <script src="data/laundry-waiting-room.js?v=20261107-14"></script>
   <script src="data/laundry-area-maps.js?v=20261107-8"></script>
   <script src="laundry-area-maps.js?v=20261107-11"></script>
-  <script src="laundry-store.js?v=20261201-2"></script>
+  <script src="laundry-store.js?v=20261203-1"></script>
 </body>
 </html>

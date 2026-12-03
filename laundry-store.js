@@ -730,7 +730,7 @@
 
   function renderSubmissionMap() {
     renderInteractiveMap(submitMap, selectedPoint && !unknown.checked ? selectedPoint : null, submitMapView);
-    document.getElementById("selectedLocation").textContent = unknown.checked ? (isEnglish() ? "Enter the location name." : "場所の名前を入力してください。") : (selectedPoint ? (selectedPoint.isCurrentLocation ? (isEnglish() ? "Current location selected." : "現在位置を選びました。") : (isEnglish() ? "Location selected on the map." : "地図上の場所を選びました。")) : "");
+    document.getElementById("selectedLocation").textContent = unknown.checked ? "" : (selectedPoint ? (selectedPoint.isCurrentLocation ? (isEnglish() ? "Current location selected." : "現在位置を選びました。") : (isEnglish() ? "Location selected on the map." : "地図上の場所を選びました。")) : "");
   }
 
   function useCurrentLocation() {
@@ -1139,7 +1139,7 @@ editDialog.addEventListener("close", clearEditPhotoPreview);
     submitMap.disabled = true;
     editMap.disabled = true;
     [submitMap, editMap].forEach(function (node) { node.closest(".map-card").hidden = true; });
-    document.getElementById("selectedLocation").textContent = "場所の名前を入力してください。";
+    document.getElementById("selectedLocation").textContent = "";
   }
   document.getElementById("storeHelpButton").addEventListener("click", function () {
     if (!helpDialog.open) helpDialog.showModal();

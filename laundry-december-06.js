@@ -193,49 +193,53 @@
   }
 ];
   window.LAUNDRY_AREA_MAPS.maps[store.id] = {
-  "title": "12月6日に戯曲が生まれた七つの場所",
-  "titleEn": "Seven places from the December 6 workshop",
-  "image": "assets/laundry/dec06-map.webp",
+  "title": "KYOTO LAUNDRY CAFEを中心とした半径500mの地図",
+  "titleEn": "Map within 500 m of KYOTO LAUNDRY CAFE",
+  "image": "assets/laundry/dec06-map-500m.webp",
   "locations": [
     {
       "id": "gas-meter",
-      "x": 44.54,
-      "y": 13.49
+      "x": 49.132,
+      "y": 38.407
     },
     {
       "id": "antenna",
-      "x": 49.66,
-      "y": 9.95
+      "x": 53.388,
+      "y": 35.47
     },
     {
       "id": "waiting",
-      "x": 63.24,
-      "y": 23.55
+      "x": 64.668,
+      "y": 46.772
     },
     {
       "id": "buy-waiting",
-      "x": 38.41,
-      "y": 31.61
+      "x": 44.035,
+      "y": 53.472
     },
     {
       "id": "20xx",
-      "x": 32.27,
-      "y": 40.63
+      "x": 38.929,
+      "y": 60.968
     },
     {
       "id": "bread",
-      "x": 39.36,
-      "y": 50.02
+      "x": 44.825,
+      "y": 68.771
     },
     {
       "id": "moon",
-      "x": 46.68,
-      "y": 90.96
+      "x": 50.815,
+      "y": 97.612,
+      "outside": {
+        "ja": "範囲外・店から南へ約550m",
+        "en": "Outside the map, about 550 m south"
+      }
     }
   ],
   "venue": {
-    "x": 45.58,
-    "y": 26.05,
+    "x": 50,
+    "y": 50,
     "label": "KYOTO LAUNDRY CAFE"
   }
 };

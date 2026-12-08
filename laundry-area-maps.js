@@ -35,6 +35,7 @@
     image.height = 1000;
     image.loading = "lazy";
     surface.append(image);
+    if (map.venue) surface.classList.add("bounded-work-map");
 
     if (map.venue) {
       var venue = element("span", "december-map-venue", map.venue.label);
@@ -43,7 +44,7 @@
       surface.append(venue);
     }
     figure.append(surface);
-    if (map.venue) figure.append(element("figcaption", "december-map-source", english ? "Map adapted from GSI Maps." : "地図　国土地理院「淡色地図」を加工"));
+    if (map.venue) figure.append(element("figcaption", "december-map-source", english ? "Map adapted from GSI Maps." : "地図　国土地理院のデータを加工"));
 
     var legend = element("ol", "play-map-legend");
     legend.setAttribute("aria-label", english ? "Locations in the works at this laundry" : "この店舗の戯曲の場所");
@@ -54,6 +55,13 @@
       var pin = locationButton("play-map-pin", point, number, title, english);
       pin.style.left = point.x + "%";
       pin.style.top = point.y + "%";
+      if (point.outside) {
+        const note = point.outside[english ? "en" : "ja"];
+        pin.classList.add("play-map-pin-outside");
+        pin.append(element("span", "play-map-outside-arrow", "↓"));
+        pin.lastChild.setAttribute("aria-hidden", "true");
+        pin.setAttribute("aria-label", number + " " + title + "、" + note);
+      }
       surface.append(pin);
 
       var item = element("li");
@@ -68,6 +76,11 @@
         entry.prepend(thumbnail);
       }
       entry.append(element("span", "play-map-entry-title", title));
+      if (point.outside) {
+        entry.querySelector(".play-map-entry-title").append(
+          element("small", "play-map-outside-note", "↓ " + point.outside[english ? "en" : "ja"])
+        );
+      }
       item.append(entry);
       legend.append(item);
     });

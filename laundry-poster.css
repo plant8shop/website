@@ -543,7 +543,4 @@
 .work-location-photos img { display: block; width: 100%; height: auto; object-fit: contain; }
 .manuscript-pages figure { border: 0; padding: 0; }
 
-.bounded-work-map { margin-bottom: 1.5rem; }
-.bounded-work-map .play-map-pin-outside { transform: translate(-50%, 12%); z-index: 1; }
-.play-map-outside-arrow { color: #434747; font-size: 1rem; line-height: 1; }
-.play-map-outside-note { display: block; margin-top: .2rem; color: #434747; font-size: .78em; line-height: 1.4; }
+.bounded-work-map { margin-bottom: 2.2rem; }

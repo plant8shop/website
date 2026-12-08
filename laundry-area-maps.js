@@ -51,8 +51,6 @@
       if (point.outside) {
         const note = point.outside[english ? "en" : "ja"];
         pin.classList.add("play-map-pin-outside");
-        pin.replaceChildren(element("span", "play-map-outside-arrow", "↓"));
-        pin.lastChild.setAttribute("aria-hidden", "true");
         pin.setAttribute("aria-label", number + " " + title + "、" + note);
       }
       surface.append(pin);
@@ -69,11 +67,6 @@
         entry.prepend(thumbnail);
       }
       entry.append(element("span", "play-map-entry-title", title));
-      if (point.outside) {
-        entry.querySelector(".play-map-entry-title").append(
-          element("small", "play-map-outside-note", english ? "Outside the map" : "範囲外")
-        );
-      }
       item.append(entry);
       legend.append(item);
     });

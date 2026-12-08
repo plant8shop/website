@@ -229,8 +229,8 @@
     },
     {
       "id": "moon",
-      "x": 50.815,
-      "y": 97.612,
+      "x": 50.904,
+      "y": 102.792,
       "outside": {
         "ja": "範囲外・店から南へ約550m",
         "en": "Outside the map, about 550 m south"

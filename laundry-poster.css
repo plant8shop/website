@@ -506,3 +506,23 @@
   .work-navigation { grid-template-columns: minmax(0, 1fr); }
   .work-navigation button:last-child { text-align: left; }
 }
+
+.december-plays-intro { margin: .9rem 0 1.5rem; padding: clamp(1rem,3vw,2.15rem); background: #f6f3e9; color: #214836; }
+.december-plays-intro h1 { margin: 0 0 .55rem; color: #214836; font-size: clamp(1.65rem,4vw,3.1rem); line-height: 1.23; }
+.december-plays-intro p { margin: .35rem 0; }
+.december-plays-links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: .75rem; font-size: .94rem; }
+.december-plays-links a, .manuscript-map-link a { color: #573986; text-decoration: underline; text-underline-offset: .16em; }
+.december-map-venue { position: absolute; padding: .15em .23em; font-size: clamp(.52rem,1.3vw,.78rem); background: #fff; color: #573986; font-weight: bold; pointer-events: none; line-height: 1.18; transform: translate(.35rem,-50%); }
+.december-map-venue::before { content: ""; position: absolute; left: -.37rem; top: 50%; transform: translateY(-50%); width: .42rem; height: .42rem; background: currentColor; border-radius: 50%; outline: 1px solid white; }
+.december-map-source { font-size: .75rem; color: #465949; }
+.manuscript-map-link { margin: 0 0 1.15rem; }
+.manuscript-pages { margin: 1.25rem auto; max-width: 45rem; display: grid; gap: .85rem; }
+.manuscript-pages figure { background: white; border: 1px solid #d6ded6; margin: 0; padding: clamp(.2rem,2vw,1.05rem); }
+.manuscript-pages a { display: block; color: #573986; text-align: right; }
+.manuscript-pages img { display: block; width: 100%; height: auto; margin-bottom: .32rem; }
+.manuscript-pages span { display: inline-block; padding: .35rem; font-size: .85rem; text-decoration: underline; }
+@media (max-width: 40rem) {
+  .december-plays-intro { margin-top: .45rem; }
+  .store-play-map .play-map-pin { width: 24px; height: 24px; min-width: 0; min-height: 0; }
+  .store-play-map .play-map-pin .play-map-number { width: 21px; height: 21px; font-size: .72rem; }
+}

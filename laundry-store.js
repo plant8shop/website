@@ -9,15 +9,6 @@
     window.location.replace("laundry.html#stores");
     return;
   }
-  var workThree = store.works.find(function (work) { return String(work.locationId) === "5"; });
-  if (workThree) {
-    workThree.script = workThree.script.map(function (line) {
-      return line.replace(/^(?:大朏|青木|浅田|木畑)(?=御手洗[1-4]「)/, "");
-    });
-    workThree.scriptEn = workThree.scriptEn.map(function (line) {
-      return line.replace(/^(?:Otsuki|Aoki|Asada|Kibata)\s*[/]\s*(?=Mitarai [1-4]:)/i, "");
-    });
-  }
   var visitorId = localStorage.getItem("plantshop_laundry_theater_visitor_id");
   if (!visitorId) {
     visitorId = "v_" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "_" + Math.random().toString(36).slice(2));
@@ -281,25 +272,25 @@
   function renderDialog() {
     if (!activeWork) return;
     var entry = activeDialogEntry();
-    var english = dialogLanguage === "en" && activeWork.scriptEn && activeWork.scriptEn.length;
-    var title = english ? activeWork.titleEn : activeWork.title;
-    var scriptText = english ? activeWork.scriptEn : activeWork.script;
+    var english = dialogLanguage === "en";
+    var title = english && activeWork.titleEn ? activeWork.titleEn : activeWork.title;
     var images = activeWork.images && activeWork.images.length ? activeWork.images : [{ label: activeWork.imageLabel || "場所の写真 / 準備中" }];
     var gallery = images.map(function (item, index) {
-      var photoAlt = english ? title + " photo " + (index + 1) : (item.alt || item.label || activeWork.title + "の写真");
+      var photoAlt = english ? title + " location photo " + (index + 1) : (item.alt || item.label || activeWork.title + "の写真");
       var placeholder = english ? "Photo coming soon" : (item.label || "場所の写真 / 準備中");
-      var content = item.src ? '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(photoAlt) + '" loading="lazy">' : '<div class="work-gallery-placeholder" role="img" aria-label="' + escapeHtml(placeholder) + '"><span>' + escapeHtml(placeholder) + '</span></div>';
+      var content = item.src ? '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(photoAlt) + '" width="' + item.width + '" height="' + item.height + '">' : '<div class="work-gallery-placeholder" role="img" aria-label="' + escapeHtml(placeholder) + '"><span>' + escapeHtml(placeholder) + '</span></div>';
       return '<figure data-gallery-item="' + index + '">' + content + (!english && item.caption ? '<figcaption>' + escapeHtml(item.caption) + '</figcaption>' : '') + '</figure>';
     }).join("");
-    var notes = activeWork.areaMap && activeWork.areaMap.notes || [];
-    var areaMapImage = activeWork.areaMap && activeWork.areaMap.image ? '<img class="detailed-map-image" src="' + escapeHtml(activeWork.areaMap.image) + '" alt="' + escapeHtml(english ? "Area map around " + title : activeWork.areaMap.imageAlt || activeWork.title + "の場所周辺図") + '">' : '';
-    var areaMap = areaMapImage + notes.map(function (note) { return '<span class="map-note" style="--x:' + Number(note.x || 50) + '%;--y:' + Number(note.y || 50) + '%">' + escapeHtml(note.text) + '</span>'; }).join("");
-    var areaMapClass = 'detailed-map' + (areaMapImage ? ' has-image' : '');
-    var photoPanel = '<details class="photo-disclosure"><summary><span>' + (english ? 'View photos' : '写真を見る') + '</span><small>' + images.length + (english ? (images.length === 1 ? ' photo' : ' photos') : '枚') + '</small></summary><div class="photo-panel"><div id="workGallery" class="work-gallery">' + gallery + '</div><div class="gallery-toolbar"><span id="galleryCounter" class="gallery-counter">1 / ' + images.length + '</span><div><button id="galleryPrev" type="button" aria-label="' + (english ? 'Previous photo' : '前の写真') + '">←</button><button id="galleryNext" type="button" aria-label="' + (english ? 'Next photo' : '次の写真') + '">→</button></div></div></div></details>';
-    var mapPanel = '<div class="area-map-panel"><div class="' + areaMapClass + '" role="group" aria-label="' + escapeHtml(english ? "Area map around " + title : title + "の場所周辺図") + '">' + areaMap + '</div></div>';
-    var credit = activeWork.credit;
-    var creditHtml = credit && credit.names && credit.names.length ? '<div class="work-credit"><span class="work-credit-role">' + (english ? 'Written by' : '作') + '</span><details><summary>' + escapeHtml(english ? credit.labelEn : credit.label) + '</summary><ul>' + credit.names.map(function (name) { return '<li>' + escapeHtml(name) + '</li>'; }).join('') + '</ul></details></div>' : '';
-    dialogContent.innerHTML = dialogHeadingHtml(entry, title) + mapPanel + photoPanel + '<div class="script" lang="' + (english ? 'en' : 'ja') + '">' + scriptText.map(function (paragraph) { return '<p>' + escapeHtml(paragraph) + '</p>'; }).join("") + '</div><section class="reactions">' + creditHtml + '<button id="openCommentForm" class="comment-button" type="button">✎ <strong>' + (english ? 'Comment' : 'コメントする') + '</strong></button></section>' + dialogNavigationHtml(entry);
+    var photoPanel = '<details class="photo-disclosure" open><summary><span>' + (english ? 'View photos' : '写真を見る') + '</span><small>' + images.length + (english ? (images.length === 1 ? ' photo' : ' photos') : '枚') + '</small></summary><div class="photo-panel"><div id="workGallery" class="work-gallery">' + gallery + '</div><div class="gallery-toolbar"><span id="galleryCounter" class="gallery-counter">1 / ' + images.length + '</span><div><button id="galleryPrev" type="button" aria-label="' + (english ? 'Previous photo' : '前の写真') + '">←</button><button id="galleryNext" type="button" aria-label="' + (english ? 'Next photo' : '次の写真') + '">→</button></div></div></div></details>';
+    var mapLink = '<p class="manuscript-map-link"><a href="' + escapeHtml(activeWork.mapLink) + '" target="_blank" rel="noopener">' + (english ? 'Find this location in Google Maps ↗' : 'この地点をGoogle マップで見る ↗') + '</a></p>';
+    var manuscriptCaption = english ? 'Handwritten manuscript' : '手書きの戯曲';
+    var manuscriptPages = activeWork.manuscripts.map(function (scan, index) {
+      var alt = title + '　' + manuscriptCaption + ' ' + (index + 1);
+      var zoom = english ? 'Open page ' : '画像を拡大 ';
+      return '<figure><a href="' + escapeHtml(scan.src) + '" target="_blank" rel="noopener"><img src="' + escapeHtml(scan.src) + '" alt="' + escapeHtml(alt) + '" width="' + scan.width + '" height="' + scan.height + '"><span>' + zoom + (index + 1) + ' ↗</span></a></figure>';
+    }).join("");
+    var manuscript = '<section class="manuscript-pages" aria-label="' + manuscriptCaption + '">' + manuscriptPages + '</section>';
+    dialogContent.innerHTML = dialogHeadingHtml(entry, title) + mapLink + photoPanel + manuscript + '<section class="reactions"><button id="openCommentForm" class="comment-button" type="button"><strong>' + (english ? 'Comment' : 'この戯曲にコメントを書く') + '</strong></button></section>' + dialogNavigationHtml(entry);
     document.getElementById("dialogClose").setAttribute("aria-label", english ? "Close work" : "作品を閉じる");
     bindCommentButton();
     bindWorkNavigation();

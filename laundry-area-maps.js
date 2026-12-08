@@ -36,7 +36,14 @@
     image.loading = "lazy";
     surface.append(image);
 
+    if (map.venue) {
+      var venue = element("span", "december-map-venue", map.venue.label);
+      venue.style.left = map.venue.x + "%";
+      venue.style.top = map.venue.y + "%";
+      surface.append(venue);
+    }
     figure.append(surface);
+    if (map.venue) figure.append(element("figcaption", "december-map-source", english ? "Map adapted from GSI Maps." : "地図　国土地理院「淡色地図」を加工"));
 
     var legend = element("ol", "play-map-legend");
     legend.setAttribute("aria-label", english ? "Locations in the works at this laundry" : "この店舗の戯曲の場所");

@@ -276,12 +276,11 @@
     var title = english && activeWork.titleEn ? activeWork.titleEn : activeWork.title;
     var images = activeWork.images && activeWork.images.length ? activeWork.images : [{ label: activeWork.imageLabel || "場所の写真 / 準備中" }];
     var gallery = images.map(function (item, index) {
-      var photoAlt = english ? title + " location photo " + (index + 1) : (item.alt || item.label || activeWork.title + "の写真");
-      var placeholder = english ? "Photo coming soon" : (item.label || "場所の写真 / 準備中");
-      var content = item.src ? '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(photoAlt) + '" width="' + item.width + '" height="' + item.height + '">' : '<div class="work-gallery-placeholder" role="img" aria-label="' + escapeHtml(placeholder) + '"><span>' + escapeHtml(placeholder) + '</span></div>';
-      return '<figure data-gallery-item="' + index + '">' + content + (!english && item.caption ? '<figcaption>' + escapeHtml(item.caption) + '</figcaption>' : '') + '</figure>';
+      var photoAlt = english ? title + " location photo " + (index + 1) : item.alt;
+      var src = escapeHtml(item.src);
+      return '<figure><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + escapeHtml(photoAlt) + '" width="' + item.width + '" height="' + item.height + '"></a></figure>';
     }).join("");
-    var photoPanel = '<details class="photo-disclosure" open><summary><span>' + (english ? 'View photos' : '写真を見る') + '</span><small>' + images.length + (english ? (images.length === 1 ? ' photo' : ' photos') : '枚') + '</small></summary><div class="photo-panel"><div id="workGallery" class="work-gallery">' + gallery + '</div><div class="gallery-toolbar"><span id="galleryCounter" class="gallery-counter">1 / ' + images.length + '</span><div><button id="galleryPrev" type="button" aria-label="' + (english ? 'Previous photo' : '前の写真') + '">←</button><button id="galleryNext" type="button" aria-label="' + (english ? 'Next photo' : '次の写真') + '">→</button></div></div></div></details>';
+    var photoPanel = '<section class="work-location-photos" aria-label="' + (english ? 'Location photos' : '場所の写真') + '">' + gallery + '</section>';
     var mapLink = '<p class="manuscript-map-link"><a href="' + escapeHtml(activeWork.mapLink) + '" target="_blank" rel="noopener">' + (english ? 'Find this location in Google Maps ↗' : 'この地点をGoogle マップで見る ↗') + '</a></p>';
     var manuscriptCaption = english ? 'Handwritten manuscript' : '手書きの戯曲';
     var manuscriptPages = activeWork.manuscripts.map(function (scan, index) {
@@ -294,25 +293,6 @@
     document.getElementById("dialogClose").setAttribute("aria-label", english ? "Close work" : "作品を閉じる");
     bindCommentButton();
     bindWorkNavigation();
-    document.getElementById("galleryPrev").addEventListener("click", function () { moveGallery(-1); });
-    document.getElementById("galleryNext").addEventListener("click", function () { moveGallery(1); });
-    document.getElementById("workGallery").addEventListener("scroll", updateGalleryCounter);
-  }
-
-  function moveGallery(direction) {
-    var gallery = document.getElementById("workGallery");
-    gallery.scrollBy({ left: direction * gallery.clientWidth * 0.86, behavior: "smooth" });
-  }
-
-  function updateGalleryCounter() {
-    var gallery = document.getElementById("workGallery");
-    var items = Array.from(gallery.querySelectorAll("[data-gallery-item]"));
-    if (!items.length) return;
-    var nearest = items.reduce(function (best, item, index) {
-      var distance = Math.abs(item.offsetLeft - gallery.scrollLeft);
-      return distance < best.distance ? { index: index, distance: distance } : best;
-    }, { index: 0, distance: Infinity });
-    document.getElementById("galleryCounter").textContent = (nearest.index + 1) + " / " + items.length;
   }
 
   function openWork(workId) {

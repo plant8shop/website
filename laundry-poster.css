@@ -544,8 +544,6 @@
 .manuscript-pages figure { border: 0; padding: 0; }
 
 .bounded-work-map { margin-bottom: 1.5rem; }
-.bounded-work-map .december-map-venue { transform: translate(.35rem,-.85rem); }
-.bounded-work-map .play-map-pin-outside { transform: translate(-50%, 10%); z-index: 1; }
-.play-map-pin-outside .play-map-number { color: white; background: #573986; }
-.play-map-outside-arrow { position: absolute; top: 78%; left: 50%; transform: translateX(-50%); color: #573986; font-weight: 700; }
-.play-map-outside-note { display: block; margin-top: .2rem; color: #573986; font-size: .78em; line-height: 1.4; }
+.bounded-work-map .play-map-pin-outside { transform: translate(-50%, 12%); z-index: 1; }
+.play-map-outside-arrow { color: #434747; font-size: 1rem; line-height: 1; }
+.play-map-outside-note { display: block; margin-top: .2rem; color: #434747; font-size: .78em; line-height: 1.4; }

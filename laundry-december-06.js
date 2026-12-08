@@ -195,7 +195,7 @@
   window.LAUNDRY_AREA_MAPS.maps[store.id] = {
   "title": "KYOTO LAUNDRY CAFEを中心とした半径500mの地図",
   "titleEn": "Map within 500 m of KYOTO LAUNDRY CAFE",
-  "image": "assets/laundry/dec06-map-500m.webp",
+  "image": "assets/laundry/area-maps/kyoto-laundry-cafe.svg?v=20261107-7",
   "locations": [
     {
       "id": "gas-meter",
@@ -237,10 +237,6 @@
       }
     }
   ],
-  "venue": {
-    "x": 50,
-    "y": 50,
-    "label": "KYOTO LAUNDRY CAFE"
-  }
+  "radiusMeters": 500
 };
 })();
